@@ -26,4 +26,5 @@ def build_model(provider: str, model: str, key: str):
             timeout=12,
             extra_body={"thinking": {"type": "disabled"}},
         )
-    return ChatOpenAI(**options, timeout=12)
+    # GPT-6 models reject function tools on /v1/chat/completions unless reasoning is disabled.
+    return ChatOpenAI(**options, timeout=12, reasoning_effort="none")
